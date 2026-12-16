@@ -4,7 +4,8 @@ namespace Test.Application;
 
 public class TokenTests
 {
-    private const string CHAVE_TESTE = "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90";
+    private const string CHAVE_TESTE =
+        "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90";
 
     [Fact]
     public void GerarToken_EValidarComMesmaChave_DeveRetornarTrue()
@@ -22,11 +23,32 @@ public class TokenTests
         const string issuer = "TavernaBackend";
         const string audience = "TavernaFrontend";
 
-        string jwt = Token.GerarToken(42, "mestre@taverna.com", CHAVE_TESTE, issuer: issuer, audience: audience);
+        string jwt = Token.GerarToken(
+            42,
+            "mestre@taverna.com",
+            CHAVE_TESTE,
+            issuer: issuer,
+            audience: audience
+        );
 
-        bool validoComMesmoIssuerEAudience = Token.ValidarToken(jwt, CHAVE_TESTE, issuer: issuer, audience: audience);
-        bool invalidoComIssuerDiferente = Token.ValidarToken(jwt, CHAVE_TESTE, issuer: "OutroIssuer", audience: audience);
-        bool invalidoComAudienceDiferente = Token.ValidarToken(jwt, CHAVE_TESTE, issuer: issuer, audience: "OutraAudience");
+        bool validoComMesmoIssuerEAudience = Token.ValidarToken(
+            jwt,
+            CHAVE_TESTE,
+            issuer: issuer,
+            audience: audience
+        );
+        bool invalidoComIssuerDiferente = Token.ValidarToken(
+            jwt,
+            CHAVE_TESTE,
+            issuer: "OutroIssuer",
+            audience: audience
+        );
+        bool invalidoComAudienceDiferente = Token.ValidarToken(
+            jwt,
+            CHAVE_TESTE,
+            issuer: issuer,
+            audience: "OutraAudience"
+        );
 
         Assert.True(validoComMesmoIssuerEAudience);
         Assert.False(invalidoComIssuerDiferente);
@@ -37,7 +59,8 @@ public class TokenTests
     public void ValidarToken_ComChaveIncorreta_DeveRetornarFalse()
     {
         string jwt = Token.GerarToken(10, "jogador@taverna.com", CHAVE_TESTE);
-        const string chaveErrada = "0000000000000000000000000000000000000000000000000000000000000000";
+        const string chaveErrada =
+            "0000000000000000000000000000000000000000000000000000000000000000";
 
         bool valido = Token.ValidarToken(jwt, chaveErrada);
 
@@ -47,7 +70,12 @@ public class TokenTests
     [Fact]
     public void ValidarToken_Expirado_DeveRetornarFalse()
     {
-        string jwtExpirado = Token.GerarToken(10, "jogador@taverna.com", CHAVE_TESTE, expiracaoHoras: -1);
+        string jwtExpirado = Token.GerarToken(
+            10,
+            "jogador@taverna.com",
+            CHAVE_TESTE,
+            expiracaoHoras: -1
+        );
 
         bool valido = Token.ValidarToken(jwtExpirado, CHAVE_TESTE);
 

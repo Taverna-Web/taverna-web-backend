@@ -8,7 +8,8 @@ public static class AutenticacaoSeguranca
 {
     public static IServiceCollection AddAutenticacaoSeguranca(
         this IServiceCollection services,
-        IConfiguration configuration)
+        IConfiguration configuration
+    )
     {
         string? jwtSecretKey = Environment.GetEnvironmentVariable("JWT_SECRET_KEY")
             ?? configuration["JWT:SecretKey"];
@@ -19,18 +20,23 @@ public static class AutenticacaoSeguranca
             ?? Environment.GetEnvironmentVariable("AUD")
             ?? configuration["JWT:Audience"];
 
-        if (string.IsNullOrWhiteSpace(jwtSecretKey) ||
-            string.IsNullOrWhiteSpace(jwtIssuer) ||
-            string.IsNullOrWhiteSpace(jwtAudience))
+        if (
+            string.IsNullOrWhiteSpace(jwtSecretKey)
+            || string.IsNullOrWhiteSpace(jwtIssuer)
+            || string.IsNullOrWhiteSpace(jwtAudience)
+        )
         {
             throw new InvalidOperationException("As configurações do JWT não foram encontradas.");
         }
         if (jwtSecretKey.Length < 32)
         {
-            throw new InvalidOperationException("A chave secreta do JWT deve ter pelo menos 32 caracteres.");
+            throw new InvalidOperationException(
+                "A chave secreta do JWT deve ter pelo menos 32 caracteres."
+            );
         }
 
-        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        services
+            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
                 options.TokenValidationParameters = new TokenValidationParameters
@@ -41,8 +47,10 @@ public static class AutenticacaoSeguranca
                     ValidAudience = jwtAudience,
                     ValidateLifetime = true,
                     ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecretKey)),
-                    ClockSkew = TimeSpan.Zero
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(jwtSecretKey)
+                    ),
+                    ClockSkew = TimeSpan.Zero,
                 };
                 options.Events = new JwtBearerEvents
                 {
@@ -56,20 +64,21 @@ public static class AutenticacaoSeguranca
                         string mensagemErro = context.AuthenticateFailure switch
                         {
                             SecurityTokenExpiredException => "O token expirou.",
-                            SecurityTokenInvalidSignatureException => "Assinatura do token inválida.",
+                            SecurityTokenInvalidSignatureException =>
+                                "Assinatura do token inválida.",
                             SecurityTokenInvalidIssuerException => "Emissor do token inválido.",
                             SecurityTokenInvalidAudienceException => "Audiência do token inválida.",
                             not null => "Falha na autenticação do token.",
-                            null => "Token de autenticação não fornecido."
+                            null => "Token de autenticação não fornecido.",
                         };
                         var payload = new
                         {
                             status = StatusCodes.Status401Unauthorized,
                             erro = "NaoAutorizado",
-                            mensagem = mensagemErro
+                            mensagem = mensagemErro,
                         };
                         await context.Response.WriteAsJsonAsync(payload);
-                    }
+                    },
                 };
             });
 

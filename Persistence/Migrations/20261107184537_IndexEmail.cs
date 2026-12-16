@@ -14,15 +14,14 @@ namespace Persistence.Migrations
                 name: "IX_Usuarios_EnderecoEmailUsuario",
                 table: "Usuarios",
                 column: "EnderecoEmailUsuario",
-                unique: true);
+                unique: true
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropIndex(
-                name: "IX_Usuarios_EnderecoEmailUsuario",
-                table: "Usuarios");
+            migrationBuilder.DropIndex(name: "IX_Usuarios_EnderecoEmailUsuario", table: "Usuarios");
         }
     }
 }

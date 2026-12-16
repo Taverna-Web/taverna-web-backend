@@ -8,5 +8,4 @@ namespace Application.Mapper.Cadastro;
 public static partial class CadastroMapper
 {
     public static partial CadastroCommandDto ToCommand(this CadastroRequestDto request);
-
 }

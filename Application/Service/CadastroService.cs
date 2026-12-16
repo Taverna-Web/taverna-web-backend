@@ -14,7 +14,6 @@ public class CadastroService(IUsuarioRepository repository) : ICadastroService
 
     public async Task<CadastroResponseDto> CadastrarUsuarioAsync(CadastroRequestDto request)
     {
-
         if (await _repository.EmailJaCadastradoRepositoryAsync(request.Email))
         {
             throw new ConflictException("O email fornecido já está cadastrado.");
@@ -24,12 +23,12 @@ public class CadastroService(IUsuarioRepository repository) : ICadastroService
         var senhaHash = Hash.GerarHashSenha(command.Senha);
         await _repository.AdicionarUsuarioRepositoryAsync(command.Nome, senhaHash, command.Email);
 
-
         return new CadastroResponseDto
         {
             Token = Token.GerarToken(
                 await _repository.ObterIdUsuarioComEmailRepositoryAsync(command.Email),
-                command.Email)
+                command.Email
+            ),
         };
     }
 }

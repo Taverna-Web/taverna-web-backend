@@ -45,7 +45,10 @@ public class HashTests
     [InlineData("senha", "")]
     [InlineData("senha", "hashInvalidoSemDoisPontos")]
     [InlineData("senha", "saltNaoHex:hashNaoHex")]
-    public void VerificarSenha_ComEntradasInvalidas_DeveRetornarFalse(string senha, string hashInvalido)
+    public void VerificarSenha_ComEntradasInvalidas_DeveRetornarFalse(
+        string senha,
+        string hashInvalido
+    )
     {
         bool resultado = Hash.VerificarSenha(senha, hashInvalido);
 

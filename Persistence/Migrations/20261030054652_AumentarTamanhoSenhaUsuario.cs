@@ -18,7 +18,8 @@ namespace Persistence.Migrations
                 nullable: false,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(70)",
-                oldMaxLength: 70);
+                oldMaxLength: 70
+            );
         }
 
         /// <inheritdoc />
@@ -32,7 +33,8 @@ namespace Persistence.Migrations
                 nullable: false,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(255)",
-                oldMaxLength: 255);
+                oldMaxLength: 255
+            );
         }
     }
 }

@@ -9,8 +9,10 @@ public record CadastroRequestDto
     public required string Nome { get; init; }
 
     [Required(ErrorMessage = "O e-mail é obrigatório.")]
-    [RegularExpression(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
-        ErrorMessage = "Formato de e-mail inválido.")]
+    [RegularExpression(
+        @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
+        ErrorMessage = "Formato de e-mail inválido."
+    )]
     [StringLength(254, ErrorMessage = "O e-mail deve ter no máximo 254 caracteres.")]
     public required string Email { get; init; }
 

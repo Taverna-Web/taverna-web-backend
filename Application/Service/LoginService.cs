@@ -1,7 +1,7 @@
 using Application.Dtos.Login.Request;
-using Application.Mapper.Login;
 using Application.Dtos.Login.Response;
 using Application.Interfaces;
+using Application.Mapper.Login;
 using Application.Utils;
 using Domain.Exceptions.Common;
 using Domain.Interfaces.Repository;
@@ -23,10 +23,7 @@ public class LoginService(IUsuarioRepository repository) : ILoginService
         {
             throw new UnauthorizedException("Credenciais inválidas.");
         }
-        var token = new LoginResponseDto
-        {
-            Token = Token.GerarToken(idUsuario, request.Email)
-        };
+        var token = new LoginResponseDto { Token = Token.GerarToken(idUsuario, request.Email) };
         return token;
     }
 }
