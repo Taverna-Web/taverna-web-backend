@@ -1,0 +1,33 @@
+namespace Domain.Enums;
+
+public enum PericiasEnum
+{
+    Acrobacia = 1,
+    Adestramento = 2,
+    Artes = 3,
+    Atletismo = 4,
+    Atualidades = 5,
+    Ciencias = 6,
+    Crime = 7,
+    Diplomacia = 8,
+    Enganacao = 9,
+    Fortitude = 10,
+    Furtividade = 11,
+    Iniciativa = 12,
+    Intimidacao = 13,
+    Intuicao = 14,
+    Investigacao = 15,
+    Luta = 16,
+    Medicina = 17,
+    Ocultismo = 18,
+    Percepcao = 19,
+    Pilotagem = 20,
+    Pontaria = 21,
+    Profissao = 22,
+    Reflexos = 23,
+    Religiao = 24,
+    Sobrevivencia = 25,
+    Tatica = 26,
+    Tecnologia = 27,
+    Vontade = 28,
+}

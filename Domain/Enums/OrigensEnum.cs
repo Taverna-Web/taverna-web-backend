@@ -1,0 +1,31 @@
+namespace Domain.Enums;
+
+public enum OrigensEnum
+{
+    Academico = 1,
+    AgenteDeSaude = 2,
+    Amnesico = 3,
+    Artista = 4,
+    Atleta = 5,
+    Chef = 6,
+    Criminoso = 7,
+    CultistaArrependido = 8,
+    Desgarrado = 9,
+    Engenheiro = 10,
+    Executivo = 11,
+    Investigador = 12,
+    Lutador = 13,
+    Magnata = 14,
+    Mercenario = 15,
+    Militar = 16,
+    Operario = 17,
+    Policial = 18,
+    Religioso = 19,
+    ServidorPublico = 20,
+    TeoricoDaConspiracao = 21,
+    TI = 22,
+    TrabalhadorRural = 23,
+    Trambiqueiro = 24,
+    Universitario = 25,
+    Vitima = 26,
+}
