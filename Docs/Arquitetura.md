@@ -44,7 +44,8 @@ flowchart TD
 ### 3.1. `Domain` (Núcleo Puro)
 É o coração do sistema. Contém os contratos e a representação conceitual do mundo do RPG de mesa mantendo o modelo de dados o mais enxuto e primitivo possível.
 * **Responsabilidades:**
-  * **Model (`Model/`):** Entidades enxutas com propriedades primitivas e modificador `required` (ex: `Usuario`).
+  * **Model (`Model/`):** Entidades enxutas com propriedades primitivas e modificador `required` (ex: `Usuario`, `Ficha`).
+  * **Enums (`Enums/{Sistema}/`):** Enumerações tipadas separadas por sistema de RPG (ex: `Domain/Enums/Ordem/` com `ClassesOrdemEnum`, `SubClassesOrdemEnum`, `OrigensOrdemEnum`, `PericiasOrdemEnum`, `ElementosOrdemEnum`).
   * **Interfaces de Repositório (`Interfaces/Repository/`):** Contratos abstratos de persistência operando com tipos primitivos (ex: `IUsuarioRepository`).
   * **Exceções de Domínio (`Exceptions/Common/`):** Erros de negócio tipados (ex: `ConflictException`, `NotFoundException`, `UnauthorizedException`, `BadRequestException`).
 * **Regra de Ouro:** **Zero dependências externas.** Não contém referências ao EF Core, ASP.NET Core, banco de dados ou bibliotecas de terceiros.

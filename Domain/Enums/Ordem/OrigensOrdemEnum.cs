@@ -1,6 +1,6 @@
-namespace Domain.Enums;
+namespace Domain.Enums.Ordem;
 
-public enum OrigensEnum
+public enum OrigensOrdemEnum
 {
     Academico = 1,
     AgenteDeSaude = 2,

@@ -1,6 +1,6 @@
-namespace Domain.Enums;
+namespace Domain.Enums.Ordem;
 
-public enum ClassesEnum
+public enum ClassesOrdemEnum
 {
     Combatente = 1,
     Ocultista = 2,

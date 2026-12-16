@@ -1,6 +1,6 @@
-namespace Domain.Enums;
+namespace Domain.Enums.Ordem;
 
-public enum PericiasEnum
+public enum PericiasOrdemEnum
 {
     Acrobacia = 1,
     Adestramento = 2,
