@@ -1,19 +1,20 @@
-using DotNetEnv;
-using Api.Middleware;
-using Api.Extensions;
-using Api.Endpoints.Login;
 using Api.Endpoints.Cadastro;
+using Api.Endpoints.Login;
+using Api.Extensions;
+using Api.Middleware;
+using DotNetEnv;
 
 Env.TraversePath().Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddEndpointsApiExplorer()
-                .AddValidation()
-                .AddConfiguracaoSwagger()
-                .AddConfiguracaoBanco(builder.Configuration)
-                .AddAutenticacaoSeguranca(builder.Configuration)
-                .AddInjecaoDependencias();
+builder
+    .Services.AddEndpointsApiExplorer()
+    .AddValidation()
+    .AddConfiguracaoSwagger()
+    .AddConfiguracaoBanco(builder.Configuration)
+    .AddAutenticacaoSeguranca(builder.Configuration)
+    .AddInjecaoDependencias();
 
 var app = builder.Build();
 

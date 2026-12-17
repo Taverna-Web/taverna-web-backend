@@ -24,20 +24,19 @@ public class GlobalExcecaoMiddleware(RequestDelegate next)
 
         var (statusCode, mensagem) = exception switch
         {
-            NotFoundException notFound     => (StatusCodes.Status404NotFound, notFound.Message),
+            NotFoundException notFound => (StatusCodes.Status404NotFound, notFound.Message),
             BadRequestException badRequest => (StatusCodes.Status400BadRequest, badRequest.Message),
-            ConflictException conflict     => (StatusCodes.Status409Conflict, conflict.Message),
-            UnauthorizedException unauth   => (StatusCodes.Status401Unauthorized, unauth.Message),
-            _ => (StatusCodes.Status500InternalServerError, "Ocorreu um erro interno inesperado no servidor.")
+            ConflictException conflict => (StatusCodes.Status409Conflict, conflict.Message),
+            UnauthorizedException unauth => (StatusCodes.Status401Unauthorized, unauth.Message),
+            _ => (
+                StatusCodes.Status500InternalServerError,
+                "Ocorreu um erro interno inesperado no servidor."
+            ),
         };
 
         context.Response.StatusCode = statusCode;
 
-        var resposta = new
-        {
-            Status = statusCode,
-            Mensagem = mensagem
-        };
+        var resposta = new { Status = statusCode, Mensagem = mensagem };
 
         return context.Response.WriteAsJsonAsync(resposta);
     }

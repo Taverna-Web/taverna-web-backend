@@ -12,8 +12,8 @@ public class UsuarioRepository(ApplicationDbContext context) : IUsuarioRepositor
 
     public async Task<int> ObterIdUsuarioComEmailRepositoryAsync(string enderecoEmail)
     {
-        var usuario = await _context.Usuarios
-            .AsNoTracking()
+        var usuario = await _context
+            .Usuarios.AsNoTracking()
             .FirstOrDefaultAsync(u => u.EnderecoEmailUsuario == enderecoEmail)
             ?? throw new NotFoundException("Usuário não encontrado com o email fornecido.");
         if (usuario.ContaDeletada)
@@ -25,13 +25,18 @@ public class UsuarioRepository(ApplicationDbContext context) : IUsuarioRepositor
 
     public async Task<bool> EmailJaCadastradoRepositoryAsync(string enderecoEmail)
     {
-        var usuario = await _context.Usuarios
-            .AsNoTracking()
+        var usuario = await _context
+            .Usuarios.AsNoTracking()
             .AnyAsync(u => u.EnderecoEmailUsuario == enderecoEmail);
 
         return usuario;
     }
-    public async Task AdicionarUsuarioRepositoryAsync(string NomeUsuario, string Senha, string enderecoEmail)
+
+    public async Task AdicionarUsuarioRepositoryAsync(
+        string NomeUsuario,
+        string Senha,
+        string enderecoEmail
+    )
     {
         var novoUsuario = new Usuario
         {
@@ -57,7 +62,9 @@ public class UsuarioRepository(ApplicationDbContext context) : IUsuarioRepositor
 
     public async Task<string> ObterEmailUsuarioRepositoryAsync(int IdUsuario)
     {
-        var usuario = await _context.Usuarios.AsNoTracking().FirstOrDefaultAsync(u => u.IdUsuario == IdUsuario)
+        var usuario = await _context
+            .Usuarios.AsNoTracking()
+            .FirstOrDefaultAsync(u => u.IdUsuario == IdUsuario)
             ?? throw new NotFoundException("Usuário não encontrado.");
         if (usuario.ContaDeletada)
         {
@@ -68,7 +75,9 @@ public class UsuarioRepository(ApplicationDbContext context) : IUsuarioRepositor
 
     public async Task<string> ObterNomeUsuarioRepositoryAsync(int IdUsuario)
     {
-        var usuario = await _context.Usuarios.AsNoTracking().FirstOrDefaultAsync(u => u.IdUsuario == IdUsuario)
+        var usuario = await _context
+            .Usuarios.AsNoTracking()
+            .FirstOrDefaultAsync(u => u.IdUsuario == IdUsuario)
             ?? throw new NotFoundException("Usuário não encontrado.");
         if (usuario.ContaDeletada)
         {
@@ -79,7 +88,9 @@ public class UsuarioRepository(ApplicationDbContext context) : IUsuarioRepositor
 
     public async Task<string> ObterSenhaUsuarioRepositoryAsync(int IdUsuario)
     {
-        var usuario = await _context.Usuarios.AsNoTracking().FirstOrDefaultAsync(u => u.IdUsuario == IdUsuario)
+        var usuario = await _context
+            .Usuarios.AsNoTracking()
+            .FirstOrDefaultAsync(u => u.IdUsuario == IdUsuario)
             ?? throw new NotFoundException("Usuário não encontrado.");
         if (usuario.ContaDeletada)
         {
