@@ -15,17 +15,26 @@ namespace Persistence.Migrations
                 name: "Fichas",
                 columns: table => new
                 {
-                    IdFicha = table.Column<int>(type: "int", nullable: false)
+                    IdFicha = table
+                        .Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     IdUsuario = table.Column<int>(type: "int", nullable: false),
-                    NomePersonagem = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    NomePersonagem = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: false
+                    ),
                     Vida = table.Column<int>(type: "int", nullable: false),
                     MaximoVida = table.Column<int>(type: "int", nullable: false),
                     Energia = table.Column<int>(type: "int", nullable: false),
                     MaximoEnergia = table.Column<int>(type: "int", nullable: false),
                     Nivel = table.Column<int>(type: "int", nullable: false),
                     Experiencia = table.Column<int>(type: "int", nullable: true),
-                    CriadoEm = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETUTCDATE()")
+                    CriadoEm = table.Column<DateTime>(
+                        type: "datetime2",
+                        nullable: false,
+                        defaultValueSql: "GETUTCDATE()"
+                    ),
                 },
                 constraints: table =>
                 {
@@ -35,8 +44,10 @@ namespace Persistence.Migrations
                         column: x => x.IdUsuario,
                         principalTable: "Usuarios",
                         principalColumn: "IdUsuario",
-                        onDelete: ReferentialAction.Restrict);
-                });
+                        onDelete: ReferentialAction.Restrict
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "AtributosOrdem",
@@ -47,7 +58,7 @@ namespace Persistence.Migrations
                     Forca = table.Column<int>(type: "int", nullable: false),
                     Vigor = table.Column<int>(type: "int", nullable: false),
                     Inteligencia = table.Column<int>(type: "int", nullable: false),
-                    Presenca = table.Column<int>(type: "int", nullable: false)
+                    Presenca = table.Column<int>(type: "int", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -57,8 +68,10 @@ namespace Persistence.Migrations
                         column: x => x.IdFicha,
                         principalTable: "Fichas",
                         principalColumn: "IdFicha",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "CargosOrdem",
@@ -67,7 +80,7 @@ namespace Persistence.Migrations
                     IdFicha = table.Column<int>(type: "int", nullable: false),
                     Classe = table.Column<int>(type: "int", nullable: false),
                     SubClasse = table.Column<int>(type: "int", nullable: false),
-                    Origem = table.Column<int>(type: "int", nullable: false)
+                    Origem = table.Column<int>(type: "int", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -77,8 +90,10 @@ namespace Persistence.Migrations
                         column: x => x.IdFicha,
                         principalTable: "Fichas",
                         principalColumn: "IdFicha",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "PericiasOrdem",
@@ -87,7 +102,7 @@ namespace Persistence.Migrations
                     IdFicha = table.Column<int>(type: "int", nullable: false),
                     Pericia = table.Column<int>(type: "int", nullable: false),
                     Valor = table.Column<int>(type: "int", nullable: false, defaultValue: 0),
-                    Bonus = table.Column<int>(type: "int", nullable: false, defaultValue: 0)
+                    Bonus = table.Column<int>(type: "int", nullable: false, defaultValue: 0),
                 },
                 constraints: table =>
                 {
@@ -98,21 +113,32 @@ namespace Persistence.Migrations
                         column: x => x.IdFicha,
                         principalTable: "Fichas",
                         principalColumn: "IdFicha",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Poderes",
                 columns: table => new
                 {
-                    IdPoder = table.Column<int>(type: "int", nullable: false)
+                    IdPoder = table
+                        .Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     IdFicha = table.Column<int>(type: "int", nullable: false),
-                    Nome = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Nome = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: false
+                    ),
                     Magia = table.Column<bool>(type: "bit", nullable: false),
                     NivelPoder = table.Column<int>(type: "int", nullable: true),
                     CustoEnergia = table.Column<int>(type: "int", nullable: true),
-                    Descricao = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true)
+                    Descricao = table.Column<string>(
+                        type: "nvarchar(1000)",
+                        maxLength: 1000,
+                        nullable: true
+                    ),
                 },
                 constraints: table =>
                 {
@@ -122,8 +148,10 @@ namespace Persistence.Migrations
                         column: x => x.IdFicha,
                         principalTable: "Fichas",
                         principalColumn: "IdFicha",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "SanidadeOrdem",
@@ -131,7 +159,7 @@ namespace Persistence.Migrations
                 {
                     IdFicha = table.Column<int>(type: "int", nullable: false),
                     Sanidade = table.Column<int>(type: "int", nullable: false),
-                    MaximoSanidade = table.Column<int>(type: "int", nullable: false)
+                    MaximoSanidade = table.Column<int>(type: "int", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -141,15 +169,17 @@ namespace Persistence.Migrations
                         column: x => x.IdFicha,
                         principalTable: "Fichas",
                         principalColumn: "IdFicha",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "ElementosOrdem",
                 columns: table => new
                 {
                     IdPoder = table.Column<int>(type: "int", nullable: false),
-                    Elemento = table.Column<int>(type: "int", nullable: false)
+                    Elemento = table.Column<int>(type: "int", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -159,43 +189,40 @@ namespace Persistence.Migrations
                         column: x => x.IdPoder,
                         principalTable: "Poderes",
                         principalColumn: "IdPoder",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Fichas_IdUsuario",
                 table: "Fichas",
-                column: "IdUsuario");
+                column: "IdUsuario"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Poderes_IdFicha",
                 table: "Poderes",
-                column: "IdFicha");
+                column: "IdFicha"
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "AtributosOrdem");
+            migrationBuilder.DropTable(name: "AtributosOrdem");
 
-            migrationBuilder.DropTable(
-                name: "CargosOrdem");
+            migrationBuilder.DropTable(name: "CargosOrdem");
 
-            migrationBuilder.DropTable(
-                name: "ElementosOrdem");
+            migrationBuilder.DropTable(name: "ElementosOrdem");
 
-            migrationBuilder.DropTable(
-                name: "PericiasOrdem");
+            migrationBuilder.DropTable(name: "PericiasOrdem");
 
-            migrationBuilder.DropTable(
-                name: "SanidadeOrdem");
+            migrationBuilder.DropTable(name: "SanidadeOrdem");
 
-            migrationBuilder.DropTable(
-                name: "Poderes");
+            migrationBuilder.DropTable(name: "Poderes");
 
-            migrationBuilder.DropTable(
-                name: "Fichas");
+            migrationBuilder.DropTable(name: "Fichas");
         }
     }
 }

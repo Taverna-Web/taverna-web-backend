@@ -8,9 +8,8 @@ public class PericiasOrdemConfiguration : IEntityTypeConfiguration<PericiasOrdem
 {
     public void Configure(EntityTypeBuilder<PericiasOrdem> builder)
     {
-        builder.ToTable(
-            "PericiasOrdem",
-            t => t.HasCheckConstraint("CK_PericiasOrdem_Valor", "[Valor] IN (0, 5, 10, 15)")
+        builder.ToTable("PericiasOrdem", t =>
+            t.HasCheckConstraint("CK_PericiasOrdem_Valor", "[Valor] IN (0, 5, 10, 15)")
         );
 
         builder.HasKey(p => new { p.IdFicha, p.Pericia });

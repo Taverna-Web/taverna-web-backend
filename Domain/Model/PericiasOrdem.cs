@@ -9,4 +9,3 @@ public class PericiasOrdem
     public int Valor { get; set; }
     public int Bonus { get; set; }
 }
-
